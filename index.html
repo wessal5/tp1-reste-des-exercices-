@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mes Exercices</title>
+  <style>
+    /* --- Body --- */
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee); /* light gradient */
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* --- Links as buttons with light palette --- */
+    a {
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 12px 25px;
+      border-radius: 12px;
+      border: 1.5px solid #ccc;
+      background-color: #e0e0e0;
+      color: #333;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    a:hover {
+      background-color: #d0d0d0;
+      border-color: #aaa;
+      transform: translateY(-2px);
+    }
+
+    a:active {
+      background-color: #c0c0c0;
+      border-color: #888;
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+  <h1>Suite du TP1</h1>
+  <div class="exercise-list">
+    <a href="exercice2.html">Exercice 2 - Vérification de l'email</a>
+    <a href="exercice3.html">Exercice 3 - Tri d'un tableau</a>
+    <a href="exercice4.html">Exercice 4 - Somme des temps</a>
+  </div>
+</body>
+</html>

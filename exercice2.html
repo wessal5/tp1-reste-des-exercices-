@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercice 2</title>
+    <style>
+      /* --- Body --- */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f2f5;
+        margin: 0;
+      }
+
+      /* --- Fieldset container --- */
+      fieldset {
+        border: 2px solid #ced4da;
+        border-radius: 12px;
+        padding: 30px 40px;
+        background-color: #ffffff;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* --- Form --- */
+      form {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        gap: 15px;
+      }
+
+      input[type="text"] {
+        padding: 10px 12px;
+        font-size: 16px;
+        border: 1px solid #ced4da;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      input[type="text"]:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+      }
+
+      input[type="submit"] {
+        padding: 10px 15px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 12px;
+        border: 1.5px solid #0d6efd;
+        background-color: #0d6efd;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #0b5ed7;
+        border-color: #0b5ed7;
+      }
+
+      /* --- Error message --- */
+      #msgError {
+        color: red;
+        font-size: 13px;
+        min-height: 18px;
+      }
+
+      /* --- Placeholder styling --- */
+      ::placeholder {
+        color: #adb5bd;
+        font-style: italic;
+      }
+      .hide {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <fieldset>
+      <form id="form">
+        <input type="text" placeholder="enter your email" />
+        <div id="msgError" class="hide"></div>
+        <input type="submit" value="envoyer" />
+      </form>
+    </fieldset>
+  </body>
+  <script>
+    const emailElm = document.querySelector('input[type="text"]');
+    const msgContainer = document.getElementById("msgError");
+    document.getElementById("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!emailElm.value.includes("@")) {
+        msgContainer.innerText =
+          "' " + emailElm.value + " '  doesn't include '@' ";
+        msgContainer.classList.remove("hide");
+      } else {
+        if (emailElm.value.trim().lastIndexOf("@") === 0) {
+          msgContainer.innerText =
+            "' " +
+            emailElm.value +
+            " '  should at least have one letter or character before the '@'  ";
+          msgContainer.classList.remove("hide");
+        } else if (
+          emailElm.value.lastIndexOf(".") < emailElm.value.lastIndexOf("@")
+        ) {
+          msgContainer.innerText =
+            "' " +
+            emailElm.value +
+            " '  should at least have '.' after the '@'  ";
+          msgContainer.classList.remove("hide");
+        } else {
+          msgContainer.innerText = "";
+          emailElm.value = "";
+          msgContainer.classList.add("hide");
+          alert("email envoyé");
+        }
+      }
+    });
+  </script>
+</html>

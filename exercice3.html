@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercice 3</title>
+    <style>
+      /* --- Global --- */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px;
+        background-color: #e9ecef;
+      }
+      .title {
+        font-weight: bold;
+        font-size: 22px; /* bigger to fit cell size */
+        margin-bottom: 8px;
+        color: #343a40;
+      }
+      div {
+        margin-bottom: 15px;
+      }
+
+      /* --- Inputs & Buttons --- */
+      input[type="number"] {
+        width: 50px;
+        padding: 6px;
+        text-align: center;
+        font-size: 16px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+      }
+
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      button {
+        padding: 6px 14px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: bold;
+        background-color: #0d6efd;
+        color: white;
+      }
+      button:hover {
+        background-color: #0b5ed7;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      /* --- Array containers --- */
+      .container {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+
+      .cell,
+      .cell2 {
+        width: 60px;
+        height: 40px;
+        text-align: center;
+        font-size: 18px;
+        border-radius: 6px;
+        border: 1px solid #ced4da;
+        outline: none;
+        transition: 0.2s;
+        background-color: #f8f9fa;
+      }
+
+      .cell:focus {
+        border-color: #0d6efd;
+        background-color: #e7f1ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="title">
+      Array length (2-18) :
+      <input
+        class="arrayLength"
+        type="number"
+        value="8"
+        style="width: 18px; text-align: center; margin-left: 8px"
+        oninput="this.value=this.value.slice(0,2)"
+      />
+      <button onclick="displayArrayHTML();">apply</button>
+    </div>
+    <div class="title">Array before sort:</div>
+    <div class="container1 container"></div>
+    <button
+      onclick="trier();"
+      style="display: block; padding: 4px 10px; font-size: 16px"
+    >
+      sort
+    </button>
+    <div class="title">Array after sort:</div>
+    <div class="container2 container"></div>
+    <div class="arrayContainer" style="display: none"></div>
+  </body>
+  <script>
+    const container1Elm = document.querySelector(".container1");
+    const container2Elm = document.querySelector(".container2");
+    const arrayLengthElm = document.querySelector(".arrayLength");
+    let originalArray;
+    let arrayContainer = document.querySelector(".arrayContainer");
+    function displayArrayHTML() {
+      if (Number(arrayLengthElm.value) > 18) {
+        arrayLengthElm.value = "18";
+      }
+      if (Number(arrayLengthElm.value < 2)) {
+        arrayLengthElm.value = "2";
+      }
+      let array1HTML = "";
+      for (let i = 0; i < Number(arrayLengthElm.value); i++) {
+        array1HTML += `<input class="cell" type="number" oninput="this.value=this.value.slice(0,7);">`;
+      }
+      container1Elm.innerHTML = array1HTML;
+      originalArray = document.querySelectorAll(".cell");
+      container2Elm.innerHTML = "";
+    }
+    function trier() {
+      arrayContainer.innerHTML = "";
+      container2Elm.innerHTML = "";
+      for (let i = 0; i < originalArray.length; i++) {
+        arrayContainer.innerHTML += `<input class="cell2" type="text" readOnly value='${originalArray[i].value}'>`;
+      }
+      let array = document.querySelectorAll(".cell2");
+      let array2HTML = "";
+      for (let i = 0; i < array.length - 1; i++) {
+        let indexMin = i;
+        for (let j = i + 1; j < array.length; j++) {
+          if (Number(array[j].value) < Number(array[indexMin].value)) {
+            indexMin = j;
+          }
+        }
+        min = array[indexMin].value;
+        array[indexMin].value = array[i].value;
+        array[i].value = min;
+        // ou bien : [array[i], array[indexMin]] = [array[indexMin], array[i]];
+      }
+      for (let i = 0; i < array.length; i++) {
+        array2HTML += `<input class="cell2" type="text" value='${array[i].value}' readOnly> `;
+      }
+      container2Elm.innerHTML = array2HTML;
+    }
+  </script>
+</html>
